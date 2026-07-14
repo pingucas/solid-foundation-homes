@@ -14,7 +14,6 @@ import { Route as QuemSomosRouteImport } from './routes/quem-somos'
 import { Route as ContactosRouteImport } from './routes/contactos'
 import { Route as CasasEmConstrucaoRouteImport } from './routes/casas-em-construcao'
 import { Route as CasasConstruidasRouteImport } from './routes/casas-construidas'
-import { Route as IndexRouteImport } from './routes/index'
 
 const VendidasRoute = VendidasRouteImport.update({
   id: '/vendidas',
@@ -41,14 +40,8 @@ const CasasConstruidasRoute = CasasConstruidasRouteImport.update({
   path: '/casas-construidas',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => rootRouteImport,
-} as any)
 
 export interface FileRoutesByFullPath {
-  '/': typeof IndexRoute
   '/casas-construidas': typeof CasasConstruidasRoute
   '/casas-em-construcao': typeof CasasEmConstrucaoRoute
   '/contactos': typeof ContactosRoute
@@ -56,7 +49,6 @@ export interface FileRoutesByFullPath {
   '/vendidas': typeof VendidasRoute
 }
 export interface FileRoutesByTo {
-  '/': typeof IndexRoute
   '/casas-construidas': typeof CasasConstruidasRoute
   '/casas-em-construcao': typeof CasasEmConstrucaoRoute
   '/contactos': typeof ContactosRoute
@@ -65,7 +57,6 @@ export interface FileRoutesByTo {
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
-  '/': typeof IndexRoute
   '/casas-construidas': typeof CasasConstruidasRoute
   '/casas-em-construcao': typeof CasasEmConstrucaoRoute
   '/contactos': typeof ContactosRoute
@@ -75,7 +66,6 @@ export interface FileRoutesById {
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    | '/'
     | '/casas-construidas'
     | '/casas-em-construcao'
     | '/contactos'
@@ -83,7 +73,6 @@ export interface FileRouteTypes {
     | '/vendidas'
   fileRoutesByTo: FileRoutesByTo
   to:
-    | '/'
     | '/casas-construidas'
     | '/casas-em-construcao'
     | '/contactos'
@@ -91,7 +80,6 @@ export interface FileRouteTypes {
     | '/vendidas'
   id:
     | '__root__'
-    | '/'
     | '/casas-construidas'
     | '/casas-em-construcao'
     | '/contactos'
@@ -100,7 +88,6 @@ export interface FileRouteTypes {
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
-  IndexRoute: typeof IndexRoute
   CasasConstruidasRoute: typeof CasasConstruidasRoute
   CasasEmConstrucaoRoute: typeof CasasEmConstrucaoRoute
   ContactosRoute: typeof ContactosRoute
@@ -145,18 +132,10 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CasasConstruidasRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
-  IndexRoute: IndexRoute,
   CasasConstruidasRoute: CasasConstruidasRoute,
   CasasEmConstrucaoRoute: CasasEmConstrucaoRoute,
   ContactosRoute: ContactosRoute,
