@@ -9,8 +9,38 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as VendidasRouteImport } from './routes/vendidas'
+import { Route as QuemSomosRouteImport } from './routes/quem-somos'
+import { Route as ContactosRouteImport } from './routes/contactos'
+import { Route as CasasEmConstrucaoRouteImport } from './routes/casas-em-construcao'
+import { Route as CasasConstruidasRouteImport } from './routes/casas-construidas'
 import { Route as IndexRouteImport } from './routes/index'
 
+const VendidasRoute = VendidasRouteImport.update({
+  id: '/vendidas',
+  path: '/vendidas',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const QuemSomosRoute = QuemSomosRouteImport.update({
+  id: '/quem-somos',
+  path: '/quem-somos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactosRoute = ContactosRouteImport.update({
+  id: '/contactos',
+  path: '/contactos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CasasEmConstrucaoRoute = CasasEmConstrucaoRouteImport.update({
+  id: '/casas-em-construcao',
+  path: '/casas-em-construcao',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CasasConstruidasRoute = CasasConstruidasRouteImport.update({
+  id: '/casas-construidas',
+  path: '/casas-construidas',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
@@ -19,28 +49,102 @@ const IndexRoute = IndexRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/casas-construidas': typeof CasasConstruidasRoute
+  '/casas-em-construcao': typeof CasasEmConstrucaoRoute
+  '/contactos': typeof ContactosRoute
+  '/quem-somos': typeof QuemSomosRoute
+  '/vendidas': typeof VendidasRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/casas-construidas': typeof CasasConstruidasRoute
+  '/casas-em-construcao': typeof CasasEmConstrucaoRoute
+  '/contactos': typeof ContactosRoute
+  '/quem-somos': typeof QuemSomosRoute
+  '/vendidas': typeof VendidasRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/casas-construidas': typeof CasasConstruidasRoute
+  '/casas-em-construcao': typeof CasasEmConstrucaoRoute
+  '/contactos': typeof ContactosRoute
+  '/quem-somos': typeof QuemSomosRoute
+  '/vendidas': typeof VendidasRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/casas-construidas'
+    | '/casas-em-construcao'
+    | '/contactos'
+    | '/quem-somos'
+    | '/vendidas'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/casas-construidas'
+    | '/casas-em-construcao'
+    | '/contactos'
+    | '/quem-somos'
+    | '/vendidas'
+  id:
+    | '__root__'
+    | '/'
+    | '/casas-construidas'
+    | '/casas-em-construcao'
+    | '/contactos'
+    | '/quem-somos'
+    | '/vendidas'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  CasasConstruidasRoute: typeof CasasConstruidasRoute
+  CasasEmConstrucaoRoute: typeof CasasEmConstrucaoRoute
+  ContactosRoute: typeof ContactosRoute
+  QuemSomosRoute: typeof QuemSomosRoute
+  VendidasRoute: typeof VendidasRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/vendidas': {
+      id: '/vendidas'
+      path: '/vendidas'
+      fullPath: '/vendidas'
+      preLoaderRoute: typeof VendidasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/quem-somos': {
+      id: '/quem-somos'
+      path: '/quem-somos'
+      fullPath: '/quem-somos'
+      preLoaderRoute: typeof QuemSomosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contactos': {
+      id: '/contactos'
+      path: '/contactos'
+      fullPath: '/contactos'
+      preLoaderRoute: typeof ContactosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/casas-em-construcao': {
+      id: '/casas-em-construcao'
+      path: '/casas-em-construcao'
+      fullPath: '/casas-em-construcao'
+      preLoaderRoute: typeof CasasEmConstrucaoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/casas-construidas': {
+      id: '/casas-construidas'
+      path: '/casas-construidas'
+      fullPath: '/casas-construidas'
+      preLoaderRoute: typeof CasasConstruidasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -53,17 +157,12 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  CasasConstruidasRoute: CasasConstruidasRoute,
+  CasasEmConstrucaoRoute: CasasEmConstrucaoRoute,
+  ContactosRoute: ContactosRoute,
+  QuemSomosRoute: QuemSomosRoute,
+  VendidasRoute: VendidasRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { startInstance } from './start.ts'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-    config: Awaited<ReturnType<typeof startInstance.getOptions>>
-  }
-}
